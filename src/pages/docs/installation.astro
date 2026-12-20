@@ -89,6 +89,17 @@ docker compose up -d</code></pre>
 docker compose up -d</code></pre>
   <p>The <code>data</code> folder and the <code>lector-dict</code> volume stay after an update. To get a new version of the Compose file, download it again. Compare it with your copy before you replace your copy.</p>
 
+  <h2 id="troubleshooting">Troubleshooting</h2>
+
+  <h3 id="data-permission-denied">Permission denied on the data folder</h3>
+  <p>On Linux, Lector can fail to write the <code>data</code> folder. The library stays empty. The output of <code>docker compose logs lector</code> shows this error:</p>
+  <pre><code>EACCES: permission denied, mkdir '/app/data/books'</code></pre>
+  <p>Lector runs as the user with uid 1001. On Linux, a bind mount keeps the owner of the folder from the host. If the <code>data</code> folder does not exist, Docker creates it as root. Docker Desktop on macOS and Windows does not have this problem.</p>
+  <p>To correct it, run these commands in the Lector folder. If <code>.env</code> sets <code>DATA_PATH</code>, use that folder in place of <code>data</code>.</p>
+  <pre><code>sudo chown -R 1001:1001 data
+docker compose restart lector</code></pre>
+  <p>Do not use <code>chmod 777</code>. It lets each user on the host change your database.</p>
+
   <h2 id="next-steps">Next steps</h2>
   <ul>
     <li><a href="/docs/configuration/">Configuration</a>: every environment variable</li>
