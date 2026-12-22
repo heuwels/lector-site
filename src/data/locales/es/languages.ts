@@ -29,7 +29,9 @@ export const languages: Record<string, Overlay<Language>> = {
   russian: { name: "Ruso" },
   indonesian: { name: "Indonesio" },
   german: { name: "Alemán" },
+  japanese: { name: "Japonés" },
   turkish: { name: "Turco" },
+  korean: { name: "Coreano" },
   italian: { name: "Italiano" },
   polish: { name: "Polaco" },
   ukrainian: { name: "Ucraniano" },
@@ -41,6 +43,7 @@ export const languages: Record<string, Overlay<Language>> = {
   hungarian: { name: "Húngaro" },
   "modern-hebrew": { name: "Hebreo moderno" },
   finnish: { name: "Finés" },
+  "scottish-gaelic": { name: "Gaélico escocés" },
   esperanto: { name: "Esperanto" },
   "koine-greek": { name: "Griego koiné" },
   "biblical-hebrew": { name: "Hebreo bíblico" },
@@ -52,5 +55,4 @@ export const languages: Record<string, Overlay<Language>> = {
   slovak: { name: "Eslovaco" },
   irish: { name: "Irlandés" },
   welsh: { name: "Galés" },
-  "scottish-gaelic": { name: "Gaélico escocés" },
 };

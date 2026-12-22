@@ -20,14 +20,11 @@ import { languages } from "../../../data/languages";
 //    Modern Standard Arabic. The Chinese pack is Mandarin. Somebody who speaks
 //    Levantine Arabic or Cantonese must learn that here, not after signup.
 //  * Many of the largest diaspora languages have NO pack. Say which, by name.
-//  * Japanese and Korean ship a dictionary and no cloze bank. Never list them
-//    beside a complete pack without that qualifier.
 //  * No claim about who already uses Lector. Describe the fit, not a customer.
 //
 // Prose on this page follows ASD-STE100. See ~/personal/CLAUDE.md.
 
 const completePacks = languages.filter((language) => language.status === "complete");
-const partialPacks = languages.filter((language) => language.status === "partial");
 const roadmapPacks = languages.filter((language) => language.status === "coming-soon");
 const packCount = completePacks.length;
 
@@ -101,10 +98,6 @@ const gaps = [
     title: "Some big diaspora languages have no pack",
     body: "There is no pack for Punjabi, Urdu, Gujarati, Tamil, Farsi, Somali, or Amharic. None of them is on the roadmap yet. Vietnamese and Tagalog are on the roadmap and not ready.",
   },
-  {
-    title: "Japanese and Korean are half-built",
-    body: "Both ship the reader and the on-device dictionary today. Japanese puts furigana above kanji, and Korean peels postpositions off an eojeol. Neither has a cloze bank yet, so you can read and mine vocabulary, and you cannot practise it inside Lector.",
-  },
 ];
 
 const fits = [
@@ -161,11 +154,7 @@ const faqs = [
     question: "Which languages have a pack today?",
     answer: `${packCount} languages have a full pack: ${completePacks
       .map((language) => englishName(language.name))
-      .join(", ")}. ${partialPacks
-      .map((language) => englishName(language.name))
-      .join(
-        " and ",
-      )} ship a dictionary and a reader with no cloze bank. Punjabi, Urdu, Gujarati, Tamil, Farsi, Somali, and Amharic have no pack and are not on the roadmap. Ask for yours with the form on this page.`,
+      .join(", ")}. Punjabi, Urdu, Gujarati, Tamil, Farsi, Somali, and Amharic have no pack and are not on the roadmap. Ask for yours with the form on this page.`,
   },
   {
     question: "Can my children use it too?",
@@ -304,13 +293,13 @@ const notifyOptions = roadmapPacks.map((language) => ({
     <Container class="flex flex-col gap-10">
       <div class="flex max-w-2xl flex-col gap-4">
         <Eyebrow>Read this first</Eyebrow>
-        <Subheading>Three things to check before you start.</Subheading>
+        <Subheading>Two things to check before you start.</Subheading>
         <Text class="text-pretty">
           Heritage speakers get let down by vague language coverage more than
           anybody. Here is where Lector does not fit yet, in plain words.
         </Text>
       </div>
-      <div class="grid grid-cols-1 gap-2 lg:grid-cols-3">
+      <div class="grid grid-cols-1 gap-2 lg:grid-cols-2">
         {
           gaps.map((gap) => (
             <div class="flex flex-col gap-2 rounded-2xl bg-olive-950/2.5 p-6 dark:bg-white/5">

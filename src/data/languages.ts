@@ -393,6 +393,37 @@ export const languages: Language[] = [
     ],
   },
   {
+    slug: "japanese",
+    name: "Japanese → English",
+    endonym: "日本語",
+    flag: "🇯🇵",
+    status: "complete",
+    blurb:
+      "Fully supported. Read, tap to define, mine vocabulary, and practise frequency-banded cloze in Japanese. Furigana sits above kanji, and a morphological analyser keeps conjugated verbs whole.",
+    downloads: [],
+    stats: [
+      { label: "Dictionary", value: "91,339 entries" },
+      { label: "English senses", value: "146,092" },
+      { label: "Cloze bank", value: "11,500 sentences" },
+    ],
+    sources: [
+      {
+        label: "Dictionary and furigana",
+        detail:
+          "Japanese Wiktionary entries extracted through Kaikki.org. Readings come from the canonical ruby row, not from phonetic sounds[].",
+        license: "CC BY-SA 4.0",
+        url: "https://kaikki.org/dictionary/Japanese/",
+      },
+      {
+        label: "Cloze sentences",
+        detail:
+          "Japanese–English sentence pairs from Tatoeba, ranked by frequency and split with the same analyser that the reader uses.",
+        license: "CC BY 2.0 FR",
+        url: "https://tatoeba.org/",
+      },
+    ],
+  },
+  {
     slug: "turkish",
     name: "Turkish → English",
     endonym: "Türkçe",
@@ -419,6 +450,37 @@ export const languages: Language[] = [
         label: "Cloze sentences",
         detail:
           "Turkish–English sentence pairs from Tatoeba, frequency-ranked with wordfreq and filtered against the on-device dictionary.",
+        license: "CC BY 2.0 FR",
+        url: "https://tatoeba.org/",
+      },
+    ],
+  },
+  {
+    slug: "korean",
+    name: "Korean → English",
+    endonym: "한국어",
+    flag: "🇰🇷",
+    status: "complete",
+    blurb:
+      "Fully supported. Read, tap to define, mine vocabulary, and practise frequency-banded cloze in Korean. Lookups peel postpositions and connective endings off an eojeol (도서관에서 → 도서관).",
+    downloads: [],
+    stats: [
+      { label: "Dictionary", value: "50,403 entries" },
+      { label: "English senses", value: "65,760" },
+      { label: "Cloze bank", value: "6,217 sentences" },
+    ],
+    sources: [
+      {
+        label: "Dictionary and inflections",
+        detail:
+          "Korean Wiktionary entries extracted through Kaikki.org, including the finite conjugation tables. Postpositions and connective endings resolve through a peel at lookup time.",
+        license: "CC BY-SA 4.0",
+        url: "https://kaikki.org/dictionary/Korean/",
+      },
+      {
+        label: "Cloze sentences",
+        detail:
+          "Korean–English sentence pairs from Tatoeba. The frequency ranks come from the same sentences, counted by lemma.",
         license: "CC BY 2.0 FR",
         url: "https://tatoeba.org/",
       },
@@ -790,6 +852,37 @@ export const languages: Language[] = [
     ],
   },
   {
+    slug: "scottish-gaelic",
+    name: "Scottish Gaelic → English",
+    endonym: "Gàidhlig",
+    flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+    status: "complete",
+    blurb:
+      "Fully supported. Read, tap to define, mine vocabulary, and practise cloze in Scottish Gaelic. A lookup undoes lenition (dhuine → duine) and removes elided particles (d'fhàg → fàg). The cloze bank is small, because little Gaelic and English parallel text carries an open licence.",
+    downloads: [],
+    stats: [
+      { label: "Dictionary", value: "16,909 entries" },
+      { label: "English senses", value: "24,548" },
+      { label: "Cloze bank", value: "753 sentences" },
+    ],
+    sources: [
+      {
+        label: "Dictionary and inflections",
+        detail:
+          "Scottish Gaelic Wiktionary entries extracted through Kaikki.org. Lenited forms and elided particles resolve through a peel at lookup time.",
+        license: "CC BY-SA 4.0",
+        url: "https://kaikki.org/dictionary/Scottish%20Gaelic/",
+      },
+      {
+        label: "Cloze sentences",
+        detail:
+          "Scottish Gaelic–English sentence pairs from Tatoeba, ranked by word frequency in the Gaelic Wikipedia.",
+        license: "CC BY 2.0 FR",
+        url: "https://tatoeba.org/",
+      },
+    ],
+  },
+  {
     slug: "esperanto",
     name: "Esperanto → English",
     endonym: "Esperanto",
@@ -954,30 +1047,6 @@ export const languages: Language[] = [
     ],
   },
   {
-    slug: "japanese",
-    name: "Japanese → English",
-    endonym: "日本語",
-    flag: "🇯🇵",
-    status: "partial",
-    roadmapIssue: 214,
-    blurb:
-      "Reader and on-device dictionary ship today. Furigana sits above kanji, and a morphological analyser keeps conjugated verbs whole. The cloze bank is the remaining work.",
-    downloads: [],
-    stats: [
-      { label: "Dictionary", value: "91,339 entries" },
-      { label: "English senses", value: "146,092" },
-    ],
-    sources: [
-      {
-        label: "Dictionary and furigana",
-        detail:
-          "Japanese Wiktionary entries extracted through Kaikki.org. Readings come from the canonical ruby row, not from phonetic sounds[].",
-        license: "CC BY-SA 4.0",
-        url: "https://kaikki.org/dictionary/Japanese/",
-      },
-    ],
-  },
-  {
     slug: "vietnamese",
     name: "Vietnamese → English",
     endonym: "Tiếng Việt",
@@ -1000,30 +1069,6 @@ export const languages: Language[] = [
     downloads: [],
     stats: [],
     sources: [],
-  },
-  {
-    slug: "korean",
-    name: "Korean → English",
-    endonym: "한국어",
-    flag: "🇰🇷",
-    status: "partial",
-    roadmapIssue: 258,
-    blurb:
-      "Reader and on-device dictionary ship today. Lookups peel postpositions and connective endings off an eojeol (도서관에서 → 도서관). The cloze bank is the remaining work.",
-    downloads: [],
-    stats: [
-      { label: "Dictionary", value: "50,403 entries" },
-      { label: "English senses", value: "65,760" },
-    ],
-    sources: [
-      {
-        label: "Dictionary and inflections",
-        detail:
-          "Korean Wiktionary entries extracted through Kaikki.org, including the finite conjugation tables. Postpositions and connective endings resolve through a peel at lookup time.",
-        license: "CC BY-SA 4.0",
-        url: "https://kaikki.org/dictionary/Korean/",
-      },
-    ],
   },
   {
     slug: "romanian",
@@ -1081,18 +1126,6 @@ export const languages: Language[] = [
     status: "coming-soon",
     blurb:
       "On the roadmap. Welsh needs a frequency source of its own, because the word-frequency data every other pack uses covers no Celtic language.",
-    downloads: [],
-    stats: [],
-    sources: [],
-  },
-  {
-    slug: "scottish-gaelic",
-    name: "Scottish Gaelic → English",
-    endonym: "Gàidhlig",
-    flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
-    status: "coming-soon",
-    blurb:
-      "On the roadmap. Scottish Gaelic shares its frequency work with Welsh and Irish. The sentence bank stays smaller than most, because little Gaelic and English parallel text carries an open licence.",
     downloads: [],
     stats: [],
     sources: [],
